@@ -751,3 +751,8 @@ body[data-cb-skin="neon"] .mes_text :is(.custom-cbh, .custom-cbh-drawer) {
 body[data-cb-skin="neon"] .mes_text .custom-cbh { box-shadow: 0 0 0 1px rgba(54, 241, 205, .12), 0 0 24px rgba(255, 63, 210, .12); }
 
 .cb-settings .cb-skin-pick { display: flex; flex-direction: column; gap: 4px; margin: 6px 0; }
+
+/* ── 🧭 Choices (buttons drawn by the CB · Choices regex) ───────────────────────── */
+.mes:not(.last_mes) .mes_text [data-cb-act] { opacity: .45; cursor: default; }
+.mes_text [data-cb-act="steer"].cb-on { background: #c9a6ff; color: #1a1424; border-color: #c9a6ff; }
+.mes_text [data-cb-act]:focus-visible { outline: 2px solid #c9a6ff; outline-offset: 2px; }

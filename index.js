@@ -7,6 +7,7 @@ import {
     SECTIONS, STRUCTURAL, GROUPS, REQUIRES, ADVISORIES, WING_TRACKER, STARTERS, shortName,
 } from './src/map.js';
 import { initStudio, renderStudio, onStudioClick, onStudioInput, openFor, studio } from './src/studio.js';
+import { initChoices } from './src/choices.js';
 import { initClover } from './src/clover.js';
 
 const MODULE = 'callboard';
@@ -204,7 +205,7 @@ function lint() {
         add('info', a.text);
     }
 
-    const needsRegex = allModules().some(id => lit(id) && /tracker|board|_rx$|press|y2k_comms|curtain_(line|notes|talkback)|cot|ext_|cue_|program/.test(id));
+    const needsRegex = allModules().some(id => lit(id) && /tracker|board|_rx$|press|y2k_comms|curtain_(line|notes|talkback)|cot|ext_|cue_|program|uterus|university|nocturne|choices/.test(id));
     const rx = regexHealth();
     if (needsRegex && rx) {
         if (rx.preset && !rx.presetAllowed) {
@@ -931,6 +932,7 @@ async function init() {
     });
     applySkin();
     initClover({ isOn: () => isLive() && has('cb_clover') && lit('cb_clover') && settings().cloverDirect !== false });
+    initChoices();
 
     const { eventSource, event_types: E } = ctx();
     for (const ev of [E.OAI_PRESET_CHANGED_AFTER, E.SETTINGS_UPDATED, E.MAIN_API_CHANGED, E.CHATCOMPLETION_SOURCE_CHANGED]) {

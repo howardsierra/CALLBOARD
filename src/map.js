@@ -162,6 +162,9 @@ export const SECTIONS = [
             { toggle: 'cb_board_status' },
             { toggle: 'cb_board_inventory' },
             { toggle: 'cb_board_codex' },
+            { group: 'uterus', label: 'Uterus Tracker', none: 'Off', pick: ['cb_uterus_light', 'cb_uterus_dark'], labels: { cb_uterus_light: '🌸 Light', cb_uterus_dark: '🌸 Dark' }, hint: "Tracks your character's cycle and pregnancy, with Dr. Graves." },
+            { group: 'university', label: 'University Board', none: 'Off', pick: ['cb_university_light', 'cb_university_dark'], labels: { cb_university_light: '🎓 Light', cb_university_dark: '🎓 Dark' }, hint: 'A student portal for {{char}}, with The Leak gossip feed.' },
+            { toggle: 'cb_nocturne' },
         ],
     },
     {
@@ -206,6 +209,7 @@ export const SECTIONS = [
         items: [
             { group: 'cues', label: 'Cue calls', none: 'Off', pick: ['cb_cue_full', 'cb_cue_visual'], labels: { cb_cue_full: '📣 Everything' }, hint: 'A STANDBY slip above anything about to pop up, explained the first time.' },
             { toggle: 'cb_program' },
+            { toggle: 'cb_choices' },
             { group: 'model', label: 'Model layer', none: 'None', pick: ['cb_model_claude', 'cb_model_glm', 'cb_model_mimo', 'cb_model_kimi', 'cb_model_gemini', 'cb_model_gpt'] },
             { toggle: 'cb_kimi_recall' },
             { toggle: 'cb_kimi_pulse' },
@@ -265,6 +269,9 @@ export const REQUIRES = [
 
 /** Soft pairings: worth a note, not an error. */
 export const ADVISORIES = [
+    { when: ['cb_university_light'], unless: ['cb_wing_modern', 'cb_wing_y2k', 'cb_wing_college'], text: 'The University Board is lit on a wing without a modern campus.' },
+    { when: ['cb_university_dark'], unless: ['cb_wing_modern', 'cb_wing_y2k', 'cb_wing_college'], text: 'The University Board is lit on a wing without a modern campus.' },
+    { when: ['cb_choices', 'cb_pure_html'], text: 'Choices and Pure HTML are both lit: Pure HTML replies are objects only, so the choice panel may crowd them.' },
     { when: ['cb_y2k_comms'], unless: ['cb_wing_y2k'], text: 'Y2K Comms is lit without the Y2K wing — AIM and flip phones in a modern story?' },
     { when: ['cb_insta_rx'], unless: ['cb_wing_modern', 'cb_wing_urban', 'cb_wing_paranormal', 'cb_wing_cyberpunk', 'cb_wing_scifi'], text: 'Instagram is lit on a wing where it doesn\'t exist yet (or anymore).' },
     { when: ['cb_fanplatform_rx'], unless: ['cb_wing_modern', 'cb_wing_urban', 'cb_wing_paranormal', 'cb_wing_cyberpunk', 'cb_wing_scifi'], text: 'The Fan Platform is lit on a wing without fan apps (Y2K idols used fan cafés).' },

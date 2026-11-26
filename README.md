@@ -3,8 +3,8 @@
 A modular SillyTavern roleplay preset, plus **CALLBOARD Suite**, an extension that gives the preset a stage manager's control board. Your host is Xavi, the stage manager: he runs the show from the wings, calls the cues and stays out of the story.
 
 ```
-preset/CALLBOARD_v1_6_8.json        ← the full preset (prompts + all of its regex)
-preset/CALLBOARD_Lite_v1_6_8.json   ← the Lite preset: same show, ~3k tokens instead of ~14.2k
+preset/CALLBOARD_v1_6_9.json        ← the full preset (prompts + all of its regex)
+preset/CALLBOARD_Lite_v1_6_9.json   ← the Lite preset: same show, ~3k tokens instead of ~14.2k
 preset/lumiverse/                   ← 🎧 CALLBOARD for Lumiverse (and lab/, the Lab for Lumiverse): native Lumiverse presets (see below)
 preset/lab/                         ← 🧪 CALLBOARD Lab: an experimental copy for trying new ideas, including the 🎛️ Board Console and 🧠 Assistant Mode (see below)
 preset/archive/                     ← every earlier version, from the v1.3.0.1 original to v1.6.7
@@ -29,7 +29,7 @@ Lite is for cheaper models, small context windows, or long chats where every mes
 
 ## Setup
 
-1. **Import a preset.** In SillyTavern, choose a Chat Completion API. Then import `preset/CALLBOARD_v1_6_8.json` (or the Lite one) from the preset dropdown (**AI Response Configuration → Import preset**).
+1. **Import a preset.** In SillyTavern, choose a Chat Completion API. Then import `preset/CALLBOARD_v1_6_9.json` (or the Lite one) from the preset dropdown (**AI Response Configuration → Import preset**).
 2. **Allow its regex.** Every card, chat panel, STANDBY slip and the Program is drawn by regex that ships inside the preset. You don't import a separate bundle. SillyTavern ignores a preset's regex until you allow it, so say yes when it asks. You can also allow it under **Extensions → Regex → Preset scripts**. If you skip this step, the chat shows raw lines like `T>` and `CUE>` instead of cards.
 3. **Install the extension (optional, recommended).** Go to **Extensions → Install extension**, paste `https://github.com/howardsierra/callboard`, then open the board from the wand menu or with `/cb`. If you skipped step 2, the extension's Notes tab catches it and allows the regex in one click.
 
@@ -68,9 +68,9 @@ The Lab has a Lumiverse build too, in [`preset/lumiverse/lab/`](preset/lumiverse
 
 ## 🧪 CALLBOARD Lab
 
-**CALLBOARD Lab** is an experimental copy of CALLBOARD for trying ideas before they reach the real preset. It's built on the full v1.6.8 preset, so everything there works the same. It imports as its own preset, so your normal CALLBOARD is never touched. Expect things to change, break, or disappear between versions.
+**CALLBOARD Lab** is an experimental copy of CALLBOARD for trying ideas before they reach the real preset. It's built on the full v1.6.9 preset, so everything there works the same. It imports as its own preset, so your normal CALLBOARD is never touched. Expect things to change, break, or disappear between versions.
 
-- **Current:** [`preset/lab/CALLBOARD_Lab_v0_11.json`](preset/lab/CALLBOARD_Lab_v0_11.json). Older Lab versions are in `preset/lab/archive/`.
+- **Current:** [`preset/lab/CALLBOARD_Lab_v0_12.json`](preset/lab/CALLBOARD_Lab_v0_12.json). Older Lab versions are in `preset/lab/archive/`.
 - **How to test:** import it, set it up like CALLBOARD, then open **🧪 Lab** on the board. Every Lab switch starts **off**. Light one, play a few replies, compare, then keep it or try the next.
 
 What's in it:
@@ -89,6 +89,29 @@ What's in it:
 The full switch list, setup notes, ideas and credits (Princess Honey, LeForkoQuantum, Sola, Sun Rider, Deus Ex Machina, microcot by Stray, and Moirai Clause) are in the [Lab README](preset/lab/README.md).
 
 ## New in v1.6
+
+**v1.6.9:** themed boards, choices and director shortcuts (Full, Lite and the Lab)
+- **New boards** (Trackers & Boards section; each is drawn by its own regex, and older boards are dropped from the prompt after four messages):
+  - **🌸 Uterus Tracker**, Light or Dark, pick one: your character's cycle, fertility, pregnancy and recovery, with symptoms, cravings, events, and notes from Dr. Graves.
+  - **🎓 University Board**, Light or Dark, pick one: a student portal for {{char}} (GPA, exams, focus and stress meters, a countdown to the end of term) and **The Leak**, Wisteria and Lotus's campus gossip feed.
+  - **🩸 NOCTURNE**: a vampire board for {{char}}: moon and sunrise clock, thirst, humanity and temptation rings, the bond ladder from Prey to Eternal, powers, hunters, masquerade risk, an omen, and a tasting note.
+- **🧭 Choices:** the reply ends with two to four options as buttons. With the CALLBOARD Suite (0.11+):
+  - Tap a choice to send it.
+  - **✏️** puts it in your message box to edit first.
+  - **🌿** branches the chat at that reply, with the choice ready.
+  - **🎬 steer chips** (slow down, raise the stakes, more dialogue, Xavi weigh in, and more): up to three ride along with your next reply as hidden director's notes.
+  - The buttons only work on the newest reply. Old choice lists are dropped from the prompt.
+- **🎬 Director shortcuts:** put one on its own line in your message. It shows as a chip on screen and reaches the model as a clear direction. No extension needed.
+
+  | Type | Does |
+  |---|---|
+  | `>> two hours later` | cut ahead |
+  | `<< the night they met` | open with a flashback |
+  | `@Kael` | give Kael the spotlight |
+  | `!!` or `!! the bridge gives way` | raise the stakes |
+  | `~~` | slow down and stay in the moment |
+  | `??` or `?? is he lying` | Xavi answers out of character, then the scene goes on |
+  | `\|\|text\|\|` (anywhere) | a blurred spoiler you tap to reveal |
 
 **v1.6.8:** fixes and polish, borrowed from the presets reviewed for the Lab (Full and Lite)
 - **🎨 Colored Dialogue actually shows its colors now.** SillyTavern paints quoted speech in its own quote color, which beat the `<span>` colors the preset asked for. Dialogue now uses `<font color>`, the one form SillyTavern lets win, and a regex converts older span colors too. Each speaker keeps one color for the whole chat, and no two share one.
@@ -239,6 +262,7 @@ Everyone in a dating profile, private photo or creator page is an adult. Each pr
   - **Lookbook:** save each character's appearance (and an optional reference image URL). Whenever a prompt names them, their look is woven in so faces stay consistent.
   - **On every image in chat:** 🎲 reroll, ✏️ fine-tune that one image in the Studio, ⤢ view large, 📋 copy the final prompt.
   - Respects SillyTavern's **Forbid External Media** setting: blocked images stay as a description card and nothing is requested.
+- **🧭 Choices:** makes the Choices buttons work: tap a choice to send it, ✏️ to edit it first, 🌿 to branch the chat there, and 🎬 steer chips that add up to three hidden director's notes to your next reply. Only the newest reply's buttons are live.
 - **Slash commands:**
 
 | Command | Example |
