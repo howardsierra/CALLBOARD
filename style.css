@@ -756,3 +756,19 @@ body[data-cb-skin="neon"] .mes_text .custom-cbh { box-shadow: 0 0 0 1px rgba(54,
 .mes:not(.last_mes) .mes_text [data-cb-act] { opacity: .45; cursor: default; }
 .mes_text [data-cb-act="steer"].cb-on { background: #c9a6ff; color: #1a1424; border-color: #c9a6ff; }
 .mes_text [data-cb-act]:focus-visible { outline: 2px solid #c9a6ff; outline-offset: 2px; }
+
+/* ─────────── 📱 App panels: taps that ride with the next message ─────────── */
+#cb-taps {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
+    padding: 5px 8px; font-size: 12px; line-height: 1.3;
+    border-top: 1px solid var(--SmartThemeBorderColor, rgba(127, 127, 127, .3));
+}
+#cb-taps .cb-taps-label { font-weight: 700; opacity: .75; margin-right: 2px; }
+#cb-taps .cb-tap-chip {
+    display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
+    padding: 2px 9px; border-radius: 12px;
+    background: rgba(201, 166, 255, .16); border: 1px solid rgba(201, 166, 255, .4);
+}
+#cb-taps .cb-tap-chip i { font-style: normal; cursor: pointer; opacity: .65; }
+#cb-taps .cb-tap-chip i:hover { opacity: 1; }
+#cb-taps .cb-tap-clear { cursor: pointer; background: none; opacity: .75; }

@@ -411,7 +411,14 @@ export async function initStudio(opts) {
     const chat = document.getElementById('chat');
     if (chat) {
         chat.addEventListener('click', onShotClick, true);
-        observer = new MutationObserver(() => hydrate(chat));
+        // Coalesced: a streaming reply redraws its message many times a second, and
+        // an image mounted mid-stream is thrown away by the next redraw anyway.
+        let queued = 0;
+        const later = () => { queued = 0; hydrate(chat); };
+        observer = new MutationObserver(() => {
+            if (queued) return;
+            queued = setTimeout(later, document.body.dataset.generating ? 600 : 80);
+        });
         observer.observe(chat, { childList: true, subtree: true });
         hydrate(chat);
     }

@@ -3,12 +3,13 @@
 A modular SillyTavern roleplay preset, plus **CALLBOARD Suite**, an extension that gives the preset a stage manager's control board. Your host is Xavi, the stage manager: he runs the show from the wings, calls the cues and stays out of the story.
 
 ```
-preset/CALLBOARD_v1_6_9.json        ← the full preset (prompts + all of its regex)
-preset/CALLBOARD_Lite_v1_6_9.json   ← the Lite preset: same show, ~3k tokens instead of ~14.2k
+preset/CALLBOARD_v1_7_0.json        ← the full preset (prompts + all of its regex)
+preset/CALLBOARD_Lite_v1_7_0.json   ← the Lite preset: same show, ~3k tokens instead of ~14.2k
 preset/lumiverse/                   ← 🎧 CALLBOARD for Lumiverse (and lab/, the Lab for Lumiverse): native Lumiverse presets (see below)
 preset/lab/                         ← 🧪 CALLBOARD Lab: an experimental copy for trying new ideas, including the 🎛️ Board Console and 🧠 Assistant Mode (see below)
-preset/archive/                     ← every earlier version, from the v1.3.0.1 original to v1.6.7
+preset/archive/                     ← every earlier version, from the v1.3.0.1 original to v1.6.9
 index.js · style.css · src/         ← the CALLBOARD Suite extension (SillyTavern)
+dev/apps/                           ← source for the app panels: one stylesheet per app and the script that builds them into the presets
 spindle.json · lumiverse/           ← the CALLBOARD Suite for Lumiverse
 ```
 
@@ -29,7 +30,7 @@ Lite is for cheaper models, small context windows, or long chats where every mes
 
 ## Setup
 
-1. **Import a preset.** In SillyTavern, choose a Chat Completion API. Then import `preset/CALLBOARD_v1_6_9.json` (or the Lite one) from the preset dropdown (**AI Response Configuration → Import preset**).
+1. **Import a preset.** In SillyTavern, choose a Chat Completion API. Then import `preset/CALLBOARD_v1_7_0.json` (or the Lite one) from the preset dropdown (**AI Response Configuration → Import preset**).
 2. **Allow its regex.** Every card, chat panel, STANDBY slip and the Program is drawn by regex that ships inside the preset. You don't import a separate bundle. SillyTavern ignores a preset's regex until you allow it, so say yes when it asks. You can also allow it under **Extensions → Regex → Preset scripts**. If you skip this step, the chat shows raw lines like `T>` and `CUE>` instead of cards.
 3. **Install the extension (optional, recommended).** Go to **Extensions → Install extension**, paste `https://github.com/howardsierra/callboard`, then open the board from the wand menu or with `/cb`. If you skipped step 2, the extension's Notes tab catches it and allows the regex in one click.
 
@@ -68,9 +69,9 @@ The Lab has a Lumiverse build too, in [`preset/lumiverse/lab/`](preset/lumiverse
 
 ## 🧪 CALLBOARD Lab
 
-**CALLBOARD Lab** is an experimental copy of CALLBOARD for trying ideas before they reach the real preset. It's built on the full v1.6.9 preset, so everything there works the same. It imports as its own preset, so your normal CALLBOARD is never touched. Expect things to change, break, or disappear between versions.
+**CALLBOARD Lab** is an experimental copy of CALLBOARD for trying ideas before they reach the real preset. It's built on the full v1.7.0 preset, so everything there works the same. It imports as its own preset, so your normal CALLBOARD is never touched. Expect things to change, break, or disappear between versions.
 
-- **Current:** [`preset/lab/CALLBOARD_Lab_v0_12.json`](preset/lab/CALLBOARD_Lab_v0_12.json). Older Lab versions are in `preset/lab/archive/`.
+- **Current:** [`preset/lab/CALLBOARD_Lab_v0_13.json`](preset/lab/CALLBOARD_Lab_v0_13.json). Older Lab versions are in `preset/lab/archive/`.
 - **How to test:** import it, set it up like CALLBOARD, then open **🧪 Lab** on the board. Every Lab switch starts **off**. Light one, play a few replies, compare, then keep it or try the next.
 
 What's in it:
@@ -87,6 +88,51 @@ What's in it:
 | **Model tunings** | 🧠 Remember, Don't Recite and 🎙️ Narration With a Pulse for Kimi K3, plus 🃏 Clean Handoff for MiMo 2.6 |
 
 The full switch list, setup notes, ideas and credits (Princess Honey, LeForkoQuantum, Sola, Sun Rider, Deus Ex Machina, microcot by Stray, and Moirai Clause) are in the [Lab README](preset/lab/README.md).
+
+## New in v1.7: app panels 2.0
+
+The ten app panels (💜 Twitch, 🎮 Discord, 𝕏 X, 👽 Reddit, 📰 Press, 💘 Dating, 🌐 Browser, 📸 Instagram, 🔒 Private Photos, 🫧 Fan Platform) were rebuilt. Same toggles and the same data lines, so old chats still draw. In Full, Lite and the Lab (v0.13).
+
+**They look like the real apps now.** A few of the additions:
+
+| Panel | New on screen | New lines the model can write |
+|---|---|---|
+| 💜 Twitch | a stream player with LIVE badge, viewer count and uptime; highlighted @mentions; animated bits, raids and TTS tips | `pin`, `poll`, `pred` (prediction), `hype` (hype train), `redeem` (channel points) |
+| 🎮 Discord | server header, avatars with initials, role colors, a hover toolbar, animated typing dots | `embed` (link preview), `voice`, `thread`, `new` (unread line), `date` |
+| 𝕏 X | verified badges, thread lines, a reply box | `poll`, `note` (community note), `trend` |
+| 👽 Reddit | vote pills, nested comment threads, flair, an OP tag | `mod` (stickied mod comment) |
+| 📰 Press | four real designs: red-top tabloid, pink gossip blog, glossy magazine with a drop cap, typewritten blind item | `ticker` (scrolling BREAKING line), `byline`, `tags`, `related` |
+| 💘 Dating | a profile card, swipeable photos, a match screen | `compat` (a compatibility ring) |
+| 🌐 Browser | a real window: tab strip, address bar, search box with a blinking caret, incognito theme | `notice` (paywall, cookie wall), `dl` (download bar) |
+| 📸 Instagram | profile header, swipeable photo carousels, tap-to-open stories with a progress bar | `highlights`, `grid`, `reel` |
+| 🔒 Private Photos | frosted photos that sharpen on tap, view-once labels | `react`, `typing` |
+| 🫧 Fan Platform | voice memos that play (animated waveform, then the transcript), floating hearts on lives | `trans` (translation), `goal`, `pin` |
+
+**They respond to taps** (needs CALLBOARD Suite 0.12+):
+
+- **Buttons do things.** Like, repost, bookmark, follow, join, vote in a poll, upvote or downvote, react on Discord, swipe left or right, heart a message. The button lights up and the count moves.
+- **Your taps reach the story.** On the newest reply, each tap is queued in a small tray above the message box (**📱 With your next message**). It goes to the model as a hidden note with your next message, so the story can react: your vote shows in the poll, someone notices the like. Tap ✕ to undo one. Up to six per message. Taps on older replies are just for show.
+- **Reply inside an app.** Tap a compose box, a username or a reply button and a line such as `twitch: @pixelwitch ` appears in your message box for you to finish. You can also type these yourself, one per line: `twitch:`, `discord:`, `tweet:`, `reddit:`, `insta:`, `dm:`, `dating:`, `fan:`, `comment:`, `search:`. Your message shows it as a chip, and the model is told you typed it in that app. Typing them by hand works without the extension.
+- **▶ Replay** on Twitch and fan livestreams plays the chat back message by message. A setting can do this automatically when a reply lands (off by default).
+- **Double-tap** an Instagram photo to like it. **[–]** folds a Reddit thread.
+
+Without the extension the panels look the same and the CSS-only parts still work (stories, voice memos, tap-to-reveal photos, hover states).
+
+**They're much lighter.** Measured in SillyTavern 1.19.1 on a reply with a Twitch, a Discord and an X panel:
+
+| | v1.6.9 | v1.7.0 |
+|---|---|---|
+| Time to draw one reply (this repeats on every streaming update) | 25 ms | 8 ms |
+| HTML per reply | 43 KB | 13 KB |
+| Stylesheet copies in a 31-message chat | 60 (811 KB) | 1, shared |
+| Reloading that chat | 1.4 s | 0.8 s |
+
+What changed:
+- The panels use classes and one stylesheet per app instead of inline styles on every row.
+- With the Suite, the stylesheets are loaded **once for the whole page**. Before, every message carried its own copy, and SillyTavern re-parsed it on every redraw. This also covers the Lab's Board Console and effects stylesheets. You can turn it off in the extension settings (**Faster drawing**).
+- Three regexes that checked every character of a reply were rewritten. They took over half of the regex time.
+- Looping animations run only on the newest reply.
+- In the Suite: the image hydrator no longer scans the whole chat on every streaming update.
 
 ## New in v1.6
 
@@ -251,6 +297,7 @@ Everyone in a dating profile, private photo or creator page is an adult. Each pr
 ## CALLBOARD Suite (the extension)
 
 - **The Board:** every module grouped like the preset. Pick-one bands are chips, so only one in a band can be on. Each module shows its approximate token cost and has a 👁 button to read its text. The "Now showing" strip shows the current Wing, Mode, Tracker, CoT and Model layer at a glance, and a token meter split by section shows where your budget goes.
+- **App panels (0.12):** makes the Twitch, Discord, X, Reddit and other app panels tappable, queues your taps in the **📱 With your next message** tray, and loads the panel stylesheets once for the page. Details in [New in v1.7](#new-in-v17-app-panels-20). Two settings: **Faster drawing** (on) and **Play live chats message by message when a reply lands** (off).
 - **Notes:** a checker with one-click fixes. It catches two wings on at once, stackers without their base, a tracker that doesn't match the wing, boards on without House Rules, and preset regex that isn't allowed.
 - **Loadouts:** save, apply, export and import whole boards. There are 14 starters, including Gilded Age Scandal, Speakeasy Nights, Jianghu Wanderer, Space Opera, Cyberpunk Noir and Wasteland Survival. Starters only change the modules they name.
 - **Per-chat pins:** pin a loadout to a chat, and the board resets to it whenever that chat opens.

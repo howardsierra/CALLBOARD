@@ -2,6 +2,8 @@
 // Tap a choice to send it, ✏️ to put it in the message box, 🌿 to branch the chat there, and
 // 🎬 steer chips to add hidden director's notes to the next reply. Buttons only work on the newest reply.
 
+import { setDraft } from './apps.js';
+
 const STEER_NOTES = {
     slow: 'stay in this moment; let it breathe before anything new happens',
     push: 'skip ahead to the next thing that matters',
@@ -33,15 +35,6 @@ function clearSteer() {
     steer.clear();
     syncSteerPrompt();
     document.querySelectorAll('#chat [data-cb-act="steer"].cb-on').forEach((el) => el.classList.remove('cb-on'));
-}
-
-function setDraft(text) {
-    const ta = document.getElementById('send_textarea');
-    if (!ta) return null;
-    ta.value = text;
-    ta.dispatchEvent(new Event('input', { bubbles: true }));
-    ta.focus();
-    return ta;
 }
 
 const choiceText = (el) => {

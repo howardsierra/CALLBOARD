@@ -1,0 +1,60 @@
+/* Shared by every app panel. Class names get a custom- prefix from SillyTavern.
+   Without the Suite every message carries its own copy, so a later message's base rules come after an earlier
+   message's app rules: the generic ones here use :where() to stay weaker than any app rule. */
+:where(.cba){clear:both;position:relative;box-sizing:border-box;max-width:600px;margin:14px auto;border-radius:12px;overflow:hidden;font-family:Inter,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:14px;line-height:1.4;text-align:left;font-style:normal;font-weight:400;letter-spacing:normal;text-shadow:none}
+.cba :where(*){box-sizing:border-box}
+.cba :where(q,em,i,small,time,b,u){color:inherit}
+.cba :where(i,u){font-style:normal;text-decoration:none}
+.cba [data-cb-tap],.cba [data-cb-draft],.cba [data-cb-do]{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.cba [data-w][data-cb-draft]{user-select:text}
+.cba-btn{display:inline-flex;align-items:center;gap:4px;flex:none;white-space:nowrap;transition:transform .12s,color .15s,background .15s}
+.cba-btn:active{transform:scale(.92)}
+.cba-btn:focus-visible,.cba-in:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.cba-js{display:none}
+.cba-dim{opacity:.62}
+.cba-av{display:inline-block;flex:none;width:38px;height:38px;border-radius:50%;background-color:var(--c,#5865f2);background-image:linear-gradient(160deg,rgba(255,255,255,.22),rgba(0,0,0,.28));color:#fff;font-size:0;line-height:38px;text-align:center;overflow:hidden;text-transform:uppercase;font-weight:700;white-space:nowrap}
+.cba-av::first-letter{font-size:16px}
+.cba-in{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:text;transition:box-shadow .15s,border-color .15s}
+.cba-dots{display:inline-flex;gap:3px;margin-right:6px;vertical-align:middle}
+.cba-dots i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.35}
+.cba:is([class~="last_mes"] *) .cba-dots i{animation:cba-blink 1.2s infinite}
+.cba-dots i:nth-child(2){animation-delay:.2s}
+.cba-dots i:nth-child(3){animation-delay:.4s}
+.cba-live{display:inline-block;background:#e91916;color:#fff;font-size:10px;font-weight:800;border-radius:4px;padding:1px 5px;letter-spacing:.6px;line-height:1.5}
+.cba:is([class~="last_mes"] *) .cba-live{animation:cba-pulse 1.8s infinite}
+.cba-poll{margin:8px 0;padding:9px 10px;border-radius:8px;background:rgba(127,127,127,.12)}
+.cba-poll-q{font-weight:700;margin-bottom:6px}
+.cba-poll-o{position:relative;display:flex;justify-content:space-between;gap:10px;margin-top:5px;padding:6px 10px;border-radius:6px;background:rgba(127,127,127,.16);overflow:hidden;font-size:13px}
+.cba-poll-o::before{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(var(--p,0)*1%);background:var(--pc,rgba(145,71,255,.45));border-radius:6px;transition:width .5s}
+.cba-poll-o>*{position:relative}
+.cba-poll-o i{font-weight:700;font-variant-numeric:tabular-nums}
+.cba-poll-o[data-on]{box-shadow:inset 0 0 0 2px var(--pb,#bf94ff)}
+.cba-poll-o[data-on] span::after{content:" ✓"}
+.cba-car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cba-car::-webkit-scrollbar{display:none}
+.cba-car>*{flex:0 0 100%;scroll-snap-align:center}
+.cba-car>*:not(:last-child)::after{content:"swipe ›";position:absolute;right:10px;bottom:10px;padding:2px 8px;border-radius:10px;background:rgba(0,0,0,.55);color:#fff;font-size:10.5px;letter-spacing:.3px}
+.cba-raw{padding:3px 8px;opacity:.7;font-size:12px}
+.cba-say{display:flex;align-items:baseline;gap:8px;max-width:560px;margin:6px 0;padding:8px 12px;border-radius:12px;border:1px solid rgba(127,127,127,.3);background:rgba(127,127,127,.1);font-size:14px;line-height:1.4}
+.cba-say::before{content:"📱 ON SCREEN";flex:none;font-size:10px;font-weight:800;letter-spacing:.7px;padding:2px 7px;border-radius:8px;background:var(--sc,#666);color:#fff}
+.cba-say[data-a="twitch" i]{--sc:#9147ff}.cba-say[data-a="twitch" i]::before{content:"💜 TWITCH CHAT"}
+.cba-say[data-a="discord" i]{--sc:#5865f2}.cba-say[data-a="discord" i]::before{content:"🎮 DISCORD"}
+.cba-say[data-a="tweet" i]{--sc:#1d9bf0}.cba-say[data-a="tweet" i]::before{content:"𝕏 POST"}
+.cba-say[data-a="reddit" i]{--sc:#ff4500}.cba-say[data-a="reddit" i]::before{content:"👽 REDDIT"}
+.cba-say[data-a="insta" i]{--sc:#d62976}.cba-say[data-a="insta" i]::before{content:"📸 INSTAGRAM"}
+.cba-say[data-a="dm" i]{--sc:#7b4dff}.cba-say[data-a="dm" i]::before{content:"🔒 PRIVATE"}
+.cba-say[data-a="dating" i]{--sc:#fd3a73}.cba-say[data-a="dating" i]::before{content:"💘 DATING APP"}
+.cba-say[data-a="fan" i]{--sc:#8f7bff}.cba-say[data-a="fan" i]::before{content:"🫧 FAN APP"}
+.cba-say[data-a="comment" i]{--sc:#c2185b}.cba-say[data-a="comment" i]::before{content:"📰 COMMENT"}
+.cba-say[data-a="search" i]{--sc:#1a73e8}.cba-say[data-a="search" i]::before{content:"🌐 SEARCH"}
+@keyframes cba-blink{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-2px)}}
+@keyframes cba-pulse{0%,100%{box-shadow:0 0 0 0 rgba(233,25,22,.55)}60%{box-shadow:0 0 0 6px rgba(233,25,22,0)}}
+@keyframes cba-slide{from{background-position:0 0}to{background-position:200% 0}}
+@keyframes cba-pop{0%{transform:scale(.3);opacity:0}45%{transform:scale(1.25);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes cba-rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-120px) translateX(var(--dx,8px)) scale(1.15);opacity:0}}
+@keyframes cba-eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+@keyframes cba-fill{from{width:0}to{width:100%}}
+@keyframes cba-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cba *,.cba *::before,.cba *::after{animation:none!important;transition:none!important}}
+.cba-js:is(body[class~="cb-apps"] *){display:inline-flex}
+.cba-poll-o:has(>span:empty){display:none}

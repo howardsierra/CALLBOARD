@@ -2,13 +2,14 @@
 
 An experimental copy of CALLBOARD for trying ideas before they reach the real preset. Expect things to change, break, or disappear between versions.
 
-- **Current:** `CALLBOARD_Lab_v0_12.json`, built on CALLBOARD v1.6.9 (Full). Everything in v1.6.9 is here and works the same: the new 🌸 Uterus Tracker, 🎓 University Board and 🩸 NOCTURNE boards, 🧭 Choices, and the 🎬 Director shortcuts (see the main README).
+- **Current:** `CALLBOARD_Lab_v0_13.json`, built on CALLBOARD v1.7.0 (Full). Everything in v1.7.0 is here and works the same, including the rebuilt, tappable app panels (see [New in v1.7](../../README.md#new-in-v17-app-panels-20)).
+- **New in v0.13:** the Board Console and effects stylesheets are loaded once for the page when the CALLBOARD Suite (0.12+) is installed, instead of once per message. Replies draw about three times faster.
 - **The stable presets** in `preset/` are never changed by Lab work. What proves itself here gets moved over deliberately.
 - Older Lab versions will be kept in `preset/lab/archive/`.
 
 ## How to test
 
-1. Import `CALLBOARD_Lab_v0_12.json` like any preset. It shows up as its own preset, so your normal CALLBOARD stays as it is.
+1. Import `CALLBOARD_Lab_v0_13.json` like any preset. It shows up as its own preset, so your normal CALLBOARD stays as it is.
 2. Set it up as you would CALLBOARD (wing, tracker, model layer…).
 3. In the CALLBOARD Suite board, open **🧪 Lab**. Everything there is **off**.
 4. Light **one** switch, play a few replies, and compare. Then keep it, turn it off, or try the next.

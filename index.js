@@ -8,6 +8,7 @@ import {
 } from './src/map.js';
 import { initStudio, renderStudio, onStudioClick, onStudioInput, openFor, studio } from './src/studio.js';
 import { initChoices } from './src/choices.js';
+import { initApps, refreshSheet } from './src/apps.js';
 import { initClover } from './src/clover.js';
 
 const MODULE = 'callboard';
@@ -17,6 +18,8 @@ const DEFAULTS = Object.freeze({
     autoApplyPinned: true,
     cloverDirect: true,
     consoleSkin: 'auto',
+    sharedSheet: true,
+    appsAutoplay: false,
     loadouts: {},
     collapsed: {},
 });
@@ -602,7 +605,14 @@ function applySkin() {
  * The console opens on the newest reply. SillyTavern draws a message once, so when a
  * new one arrives the earlier consoles are folded back to their digest here.
  */
+let foldQueued = false;
 function foldOldConsoles() {
+    if (foldQueued) return;
+    foldQueued = true;
+    requestAnimationFrame(() => { foldQueued = false; foldNow(); });
+}
+
+function foldNow() {
     const consoles = [...document.querySelectorAll('#chat .mes .mes_text details.custom-cbh')];
     const newest = consoles.at(-1);
     for (const c of consoles) if (c !== newest && c.open) c.open = false;
@@ -789,6 +799,10 @@ function buildLaunchers() {
                     Re-dress the stage from a chat's pinned loadout when it opens</label>
                 <label class="checkbox_label"><input type="checkbox" data-cb-opt="cloverDirect" ${s.cloverDirect ? 'checked' : ''}>
                     Send pasted Clover OOC orders straight to Revamped Image Gen (when 🍀 Clover OOC is lit)</label>
+                <label class="checkbox_label"><input type="checkbox" data-cb-opt="sharedSheet" ${s.sharedSheet !== false ? 'checked' : ''}>
+                    Faster drawing: load the panel styles once for the page, not once per message</label>
+                <label class="checkbox_label"><input type="checkbox" data-cb-opt="appsAutoplay" ${s.appsAutoplay ? 'checked' : ''}>
+                    Play live chats (Twitch, fan livestreams) message by message when a reply lands</label>
                 <label class="cb-skin-pick">Console skin (CALLBOARD Lab's tracker console)
                     <select class="text_pole" data-cb-skin>
                         ${['auto', ...SKINS].map(k => `<option value="${k}" ${s.consoleSkin === k ? 'selected' : ''}>${k === 'auto' ? 'Auto — match the wing' : k[0].toUpperCase() + k.slice(1)}</option>`).join('')}
@@ -807,6 +821,10 @@ function buildLaunchers() {
         if (!key) return;
         settings()[key] = ev.target.checked;
         save();
+        if (key === 'sharedSheet') {
+            refreshSheet();
+            ctx().reloadCurrentChat?.();
+        }
     });
     host.append(box);
 }
@@ -933,6 +951,7 @@ async function init() {
     applySkin();
     initClover({ isOn: () => isLive() && has('cb_clover') && lit('cb_clover') && settings().cloverDirect !== false });
     initChoices();
+    initApps({ getSettings: settings, regex });
 
     const { eventSource, event_types: E } = ctx();
     for (const ev of [E.OAI_PRESET_CHANGED_AFTER, E.SETTINGS_UPDATED, E.MAIN_API_CHANGED, E.CHATCOMPLETION_SOURCE_CHANGED]) {

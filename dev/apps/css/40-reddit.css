@@ -1,0 +1,48 @@
+.cba-rd{background:#0b1416;border:1px solid #223237;color:#d7dadc;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;padding:0 14px 12px}
+.cba-rd-sub{display:flex;align-items:center;gap:10px;margin:0 -14px;padding:10px 14px;background:#131f23;border-bottom:1px solid #223237}
+.cba-rd-sub .cba-av{width:32px;height:32px;line-height:32px;background:#ff4500;font-size:13px;text-transform:none}
+.cba-rd-sub .cba-av::first-letter{font-size:13px}
+.cba-rd-sub b{display:block;color:#f2f4f5;font-size:14.5px}
+.cba-rd-sub small{display:block;color:#8ba2ad;font-size:12px}
+.cba-rd-join{margin-left:auto;padding:4px 14px;border-radius:16px;background:#d93900;color:#fff;font-size:12.5px;font-weight:700}
+.cba-rd-join[data-on]{background:none;box-shadow:inset 0 0 0 1px #8ba2ad;color:#d7dadc}
+.cba-rd-join[data-on] u::after{content:"ed"}
+.cba-rd-p{padding-top:12px}
+.cba-rd-by{font-size:12px;color:#8ba2ad}
+.cba-rd-by b{color:#b7cad4;font-weight:600}
+.cba-rd-fl{display:inline-block;margin-left:6px;padding:0 8px;border-radius:10px;background:#3a2a5c;color:#e5d9ff;font-size:11px;font-weight:600;vertical-align:1px}
+.cba-rd-fl:empty{display:none}
+.cba-rd-ti{margin-top:4px;font-size:18px;font-weight:700;line-height:1.25;color:#f2f4f5}
+.cba-rd-tx{margin-top:8px;font-size:14px;line-height:1.5;color:#d7dadc}
+.cba-rd-edt{color:#ffb000;font-weight:700}
+.cba-rd-media{position:relative;margin-top:10px;min-height:140px;padding:16px;border-radius:12px;background:linear-gradient(135deg,#1a282d,#0e1a1e);border:1px solid #223237;display:flex;align-items:center;justify-content:center;text-align:center;color:#8ba2ad;font-size:13px;font-style:italic}
+.cba-rd-s{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;padding-bottom:10px;border-bottom:1px solid #223237;font-size:12.5px;font-weight:600;color:#b7cad4}
+.cba-rd-s>.cba-btn,.cba-vote{padding:5px 11px;border-radius:16px;background:#1a282d}
+.cba-rd-s>.cba-btn:hover{background:#223237}
+.cba-rd-s>.cba-btn[data-on]{color:#ffb000}
+.cba-vote{display:inline-flex;align-items:center;gap:7px}
+.cba-vote b{font-variant-numeric:tabular-nums;font-weight:700}
+.cba-vote i{font-size:12px;line-height:1;padding:2px;border-radius:50%}
+.cba-vote i:hover{background:rgba(255,255,255,.12)}
+.cba-up[data-on]{color:#ff4500}.cba-dn[data-on]{color:#7193ff}
+.cba-vote:has(.cba-up[data-on]){background:rgba(255,69,0,.18);color:#ff7a4d}
+.cba-vote:has(.cba-dn[data-on]){background:rgba(113,147,255,.18);color:#9db3ff}
+.cba-rd-c{position:relative;margin-top:12px;padding-left:12px;border-left:2px solid #223237;font-size:13.5px}
+.cba-rd-c:hover{border-left-color:#4b6570}
+.cba-rd-c[data-d="1"]{margin-left:18px}.cba-rd-c[data-d="2"]{margin-left:36px}.cba-rd-c[data-d="3"]{margin-left:54px}
+.cba-rd-ch{font-size:12px;color:#8ba2ad}
+.cba-rd-ch b{color:#d7dadc;font-weight:600}
+.cba-rd-ch .cba-btn{margin-right:6px;font-family:ui-monospace,Menlo,Consolas,monospace;color:#8ba2ad}
+.cba-rd-op{margin-left:4px;color:#4fa3ff;font-weight:700;font-size:11px}
+.cba-rd-cx{margin-top:2px;line-height:1.45;color:#d7dadc}
+.cba-rd-ca{display:flex;align-items:center;gap:10px;margin-top:4px;font-size:12px;font-weight:600;color:#8ba2ad}
+.cba-rd-ca .cba-vote{padding:1px 4px;background:none;gap:5px}
+.cba-rd-ca .cba-btn:hover{color:#d7dadc}
+.cba-rd-c[data-cb-fold] .cba-rd-cx,.cba-rd-c[data-cb-fold] .cba-rd-ca{display:none}
+.cba-rd-c[data-cb-fold]{opacity:.65}
+.cba-rd [data-cb-hid]{display:none}
+.cba-rd-mod{margin-top:12px;padding:9px 12px;border-radius:8px;background:rgba(70,209,96,.08);border:1px solid rgba(70,209,96,.3);font-size:13px}
+.cba-rd-mod::before{content:"📌 Stickied · MOD";display:block;color:#46d160;font-size:11px;font-weight:800;letter-spacing:.4px;margin-bottom:2px}
+.cba-rd .cba-in{margin-top:12px;padding:9px 14px;border-radius:20px;border:1px solid #33464c;color:#8ba2ad;font-size:13px}
+.cba-rd .cba-in:hover{border-color:#d7dadc}
+@media (max-width:480px){.cba-rd-c[data-d="1"]{margin-left:10px}.cba-rd-c[data-d="2"]{margin-left:20px}.cba-rd-c[data-d="3"]{margin-left:30px}}
