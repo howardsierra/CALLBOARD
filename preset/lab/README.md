@@ -2,7 +2,8 @@
 
 An experimental copy of CALLBOARD for trying ideas before they reach the real preset. Expect things to change, break, or disappear between versions.
 
-- **Current:** `CALLBOARD_Lab_v0_14.json`, built on CALLBOARD v1.7.0 (Full). Everything in v1.7.0 is here and works the same, including the rebuilt, tappable app panels (see [New in v1.7](../../README.md#new-in-v17-app-panels-20)).
+- **Current:** `CALLBOARD_Lab_v0_15.json`, built on CALLBOARD v1.7.1 (Full). Everything in v1.7.1 is here and works the same, including the rebuilt, tappable app panels (see [New in v1.7](../../README.md#new-in-v17-app-panels-20)).
+- **New in v0.15:** the board freeze fix from v1.7.1 (generation stalled with the University Board on; see the [main README](../../README.md#new-in-v171-demihuman-and-the-board-freeze-fixed)).
 - **New in v0.14:** 🦊 Demihuman, a setting overlay (see [below](#-demihuman-v014)).
 - **New in v0.13:** the Board Console and effects stylesheets are loaded once for the page when the CALLBOARD Suite (0.12+) is installed, instead of once per message. Replies draw about three times faster.
 - **The stable presets** in `preset/` are never changed by Lab work. What proves itself here gets moved over deliberately.
@@ -10,7 +11,7 @@ An experimental copy of CALLBOARD for trying ideas before they reach the real pr
 
 ## How to test
 
-1. Import `CALLBOARD_Lab_v0_14.json` like any preset. It shows up as its own preset, so your normal CALLBOARD stays as it is.
+1. Import `CALLBOARD_Lab_v0_15.json` like any preset. It shows up as its own preset, so your normal CALLBOARD stays as it is.
 2. Set it up as you would CALLBOARD (wing, tracker, model layer…).
 3. In the CALLBOARD Suite board, open **🧪 Lab**. Everything there is **off**.
 4. Light **one** switch, play a few replies, and compare. Then keep it, turn it off, or try the next.
@@ -56,7 +57,7 @@ Some overlap on purpose, so they can be compared: POV Fusion, Anti-Robot, Say It
 
 ## 🦊 Demihuman (v0.14)
 
-A setting overlay in the **Setting** section, right after 🐺 Omegaverse. Like Omegaverse, it stacks on whichever wing is lit (and on Omegaverse itself), so it works with any other setting. About 450 tokens.
+A setting overlay in the **Setting** section, right after 🐺 Omegaverse. Since v1.7.1 it's in the regular Full and Lite presets too. Like Omegaverse, it stacks on whichever wing is lit (and on Omegaverse itself), so it works with any other setting. About 450 tokens.
 
 - **Who's demihuman:** the card and lorebook decide. Otherwise the model picks kinds that suit the story (fox, wolf, cat, rabbit, deer, dragon-blooded…; harpies, lamia, centaurs or merfolk only where the card or lore says so) and keeps them fixed.
 - **The body talks:** ears and tails give away what a composed face hides. They're used where they matter, not every line. They pair well with 🔍 Hidden Layers' `<tell>` and 🫀 Heart Check's nerve field.

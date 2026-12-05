@@ -3,13 +3,13 @@
 A modular SillyTavern roleplay preset, plus **CALLBOARD Suite**, an extension that gives the preset a stage manager's control board. Your host is Xavi, the stage manager: he runs the show from the wings, calls the cues and stays out of the story.
 
 ```
-preset/CALLBOARD_v1_7_0.json        ← the full preset (prompts + all of its regex)
-preset/CALLBOARD_Lite_v1_7_0.json   ← the Lite preset: same show, ~3k tokens instead of ~14.2k
+preset/CALLBOARD_v1_7_1.json        ← the full preset (prompts + all of its regex)
+preset/CALLBOARD_Lite_v1_7_1.json   ← the Lite preset: same show, ~3k tokens instead of ~14.2k
 preset/lumiverse/                   ← 🎧 CALLBOARD for Lumiverse (and lab/, the Lab for Lumiverse): native Lumiverse presets (see below)
 preset/lab/                         ← 🧪 CALLBOARD Lab: an experimental copy for trying new ideas, including the 🎛️ Board Console and 🧠 Assistant Mode (see below)
-preset/archive/                     ← every earlier version, from the v1.3.0.1 original to v1.6.9
+preset/archive/                     ← every earlier version, from the v1.3.0.1 original to v1.7.0
 index.js · style.css · src/         ← the CALLBOARD Suite extension (SillyTavern)
-dev/apps/                           ← source for the app panels: one stylesheet per app and the script that builds them into the presets
+dev/                                ← build scripts: apps/ (the app panels' stylesheets and builder), boards/fix_stall.py, demihuman.py
 spindle.json · lumiverse/           ← the CALLBOARD Suite for Lumiverse
 ```
 
@@ -30,7 +30,7 @@ Lite is for cheaper models, small context windows, or long chats where every mes
 
 ## Setup
 
-1. **Import a preset.** In SillyTavern, choose a Chat Completion API. Then import `preset/CALLBOARD_v1_7_0.json` (or the Lite one) from the preset dropdown (**AI Response Configuration → Import preset**).
+1. **Import a preset.** In SillyTavern, choose a Chat Completion API. Then import `preset/CALLBOARD_v1_7_1.json` (or the Lite one) from the preset dropdown (**AI Response Configuration → Import preset**).
 2. **Allow its regex.** Every card, chat panel, STANDBY slip and the Program is drawn by regex that ships inside the preset. You don't import a separate bundle. SillyTavern ignores a preset's regex until you allow it, so say yes when it asks. You can also allow it under **Extensions → Regex → Preset scripts**. If you skip this step, the chat shows raw lines like `T>` and `CUE>` instead of cards.
 3. **Install the extension (optional, recommended).** Go to **Extensions → Install extension**, paste `https://github.com/howardsierra/callboard`, then open the board from the wand menu or with `/cb`. If you skipped step 2, the extension's Notes tab catches it and allows the regex in one click.
 
@@ -69,9 +69,9 @@ The Lab has a Lumiverse build too, in [`preset/lumiverse/lab/`](preset/lumiverse
 
 ## 🧪 CALLBOARD Lab
 
-**CALLBOARD Lab** is an experimental copy of CALLBOARD for trying ideas before they reach the real preset. It's built on the full v1.7.0 preset, so everything there works the same. It imports as its own preset, so your normal CALLBOARD is never touched. Expect things to change, break, or disappear between versions.
+**CALLBOARD Lab** is an experimental copy of CALLBOARD for trying ideas before they reach the real preset. It's built on the full v1.7.1 preset, so everything there works the same. It imports as its own preset, so your normal CALLBOARD is never touched. Expect things to change, break, or disappear between versions.
 
-- **Current:** [`preset/lab/CALLBOARD_Lab_v0_14.json`](preset/lab/CALLBOARD_Lab_v0_14.json). Older Lab versions are in `preset/lab/archive/`.
+- **Current:** [`preset/lab/CALLBOARD_Lab_v0_15.json`](preset/lab/CALLBOARD_Lab_v0_15.json). Older Lab versions are in `preset/lab/archive/`.
 - **How to test:** import it, set it up like CALLBOARD, then open **🧪 Lab** on the board. Every Lab switch starts **off**. Light one, play a few replies, compare, then keep it or try the next.
 
 What's in it:
@@ -82,13 +82,22 @@ What's in it:
 | **🧠 Assistant Mode** | A third **Mode** pick next to Impersonate and Story Mode. No scene: Xavi helps you directly, in whichever personality you have lit, with brainstorming, outlines, characters and cards, lore, "who knows what", critiques and module questions. Switch the scene modules off while you use it. Pick Impersonate or Story Mode again to go back to the show |
 | **🎛️ Board Console** | The tracker and boards redrawn as a tap-to-open HUD: a one-line digest (time, place, mood, affinity) with drawers for cast, web, status, inventory and codex. Xavi's board notes, curtain, OOC asides, cue slips and the Program get drawers too. Older consoles fold up on their own. Four skins in the extension settings: Console, Minimal, Parchment and Neon. Auto matches the wing: Parchment for period wings, Neon for Sci-Fi and Cyberpunk |
 | **On-screen effects** | 🎬 Scene Headers (a sky banner that follows the time and weather), 🗣️ Voice Tones, 🌅 Gradient Lines, ✉️ sealed Letters and glowing Terminals, 🔍 Hidden Layers (tap-to-reveal thoughts, tells and translations), ⚡ Kinetic Type, 📳 Push Notifications, 🎲 Chance Dice slips, 🆕 New Faces cards, 🪧 Immersive Objects |
-| **🦊 Demihuman** | A setting overlay next to Omegaverse: ears, tails, senses and instincts as real body and real society. Stacks on any wing, Omegaverse included |
 | **Backstage** | 💭 Thought Cabinet (Xavi interviews a character after the prose), plus board drawers for 🫀 Heart Check, 🧥 Wardrobe and 📓 Xavi's Notebook |
 | **Context savers** | Regex that trims old state blocks, cue legends, stylesheets and dice slips from the prompt so long chats stay lean |
 | **Slots A–D** | Four empty prompts for your own rewrites of other presets' jailbreaks and prefills: an opening statement, a narrator's vow, a closing note and a prefill |
 | **Model tunings** | 🧠 Remember, Don't Recite and 🎙️ Narration With a Pulse for Kimi K3, plus 🃏 Clean Handoff for MiMo 2.6 |
 
 The full switch list, setup notes, ideas and credits (Princess Honey, LeForkoQuantum, Sola, Sun Rider, Deus Ex Machina, microcot by Stray, and Moirai Clause) are in the [Lab README](preset/lab/README.md).
+
+## New in v1.7.1: Demihuman, and the board freeze fixed
+
+- **🦊 Demihuman** (Setting section, right after 🐺 Omegaverse): a setting overlay that stacks on any wing, and on Omegaverse. Ears and tails give away what a composed face hides; senses, instincts and daily life fit the body; demihumans are slotted into the wing's period, law and class. The card and lorebook decide who is what. Your character is demihuman only if her persona says so. About 450 tokens when lit. In Full, Lite and the Lab. Details in the [Lab README](preset/lab/README.md#-demihuman-v014).
+- **Fixed: generation stalled with the 🎓 University Board on.** Its display regex chained 46 fields that could each run across lines. While a reply streamed in, SillyTavern redrew the message on every token, and on a half-written board that regex tried an astronomical number of ways to match before giving up. The browser froze for well over 8 seconds per redraw. A board with one label worded differently froze it the same way. The 🌸 Uterus Tracker and 🩸 NOCTURNE boards had the same flaw on their real-sized boards.
+  - All five board regexes now check for the closing tag first and read each field as exactly one line, in a single pass.
+  - Every board redraws in under 20 ms at every point while streaming, and in about 1 ms when a label is off.
+  - Complete boards read exactly the same values as before.
+  - A board with a misworded label now shows as plain text instead of freezing.
+  - Old chats keep working: the board format didn't change.
 
 ## New in v1.7: app panels 2.0
 

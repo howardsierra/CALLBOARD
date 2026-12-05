@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Lab v0.14: the 🦊 Demihuman overlay, added after Omegaverse in the Setting section.
+"""The 🦊 Demihuman overlay, added after Omegaverse in the Setting section
+(Lab v0.14; Full and Lite v1.7.1).
 
-    python3 dev/lab/demihuman.py <source Lab v0.13.json> <output.json>
+    python3 dev/lab/demihuman.py <source.json> <output.json> [old Read Me version line] [new one]
 """
 import copy, json, sys
 from pathlib import Path
@@ -38,4 +39,5 @@ def add(src, dst, old_ver, new_ver):
 
 
 if __name__ == '__main__':
-    add(sys.argv[1], sys.argv[2], 'CALLBOARD LAB v0.13', 'CALLBOARD LAB v0.14')
+    old, new = (sys.argv[3], sys.argv[4]) if len(sys.argv) > 4 else ('CALLBOARD LAB v0.13', 'CALLBOARD LAB v0.14')
+    add(sys.argv[1], sys.argv[2], old, new)
