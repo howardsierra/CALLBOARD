@@ -2,14 +2,15 @@
 
 An experimental copy of CALLBOARD for trying ideas before they reach the real preset. Expect things to change, break, or disappear between versions.
 
-- **Current:** `CALLBOARD_Lab_v0_13.json`, built on CALLBOARD v1.7.0 (Full). Everything in v1.7.0 is here and works the same, including the rebuilt, tappable app panels (see [New in v1.7](../../README.md#new-in-v17-app-panels-20)).
+- **Current:** `CALLBOARD_Lab_v0_14.json`, built on CALLBOARD v1.7.0 (Full). Everything in v1.7.0 is here and works the same, including the rebuilt, tappable app panels (see [New in v1.7](../../README.md#new-in-v17-app-panels-20)).
+- **New in v0.14:** 🦊 Demihuman, a setting overlay (see [below](#-demihuman-v014)).
 - **New in v0.13:** the Board Console and effects stylesheets are loaded once for the page when the CALLBOARD Suite (0.12+) is installed, instead of once per message. Replies draw about three times faster.
 - **The stable presets** in `preset/` are never changed by Lab work. What proves itself here gets moved over deliberately.
 - Older Lab versions will be kept in `preset/lab/archive/`.
 
 ## How to test
 
-1. Import `CALLBOARD_Lab_v0_13.json` like any preset. It shows up as its own preset, so your normal CALLBOARD stays as it is.
+1. Import `CALLBOARD_Lab_v0_14.json` like any preset. It shows up as its own preset, so your normal CALLBOARD stays as it is.
 2. Set it up as you would CALLBOARD (wing, tracker, model layer…).
 3. In the CALLBOARD Suite board, open **🧪 Lab**. Everything there is **off**.
 4. Light **one** switch, play a few replies, and compare. Then keep it, turn it off, or try the next.
@@ -52,6 +53,19 @@ All of them sit in the 🧪 LAB section of the prompt list, right after the pros
 | 🃏 MiMo 2.6 — Clean Handoff | Planning stays out of the visible reply; CALLBOARD's output order is kept | you run MiMo 2.6 and planning leaks into replies. Needs ⚙️ Model — MiMo | Sun Rider |
 
 Some overlap on purpose, so they can be compared: POV Fusion, Anti-Robot, Say It Once, Fresh Traits and the Kimi switches (🧠 Remember, Don't Recite; 🎙️ Narration With a Pulse) all go after flat narration from different angles. Test them separately before stacking.
+
+## 🦊 Demihuman (v0.14)
+
+A setting overlay in the **Setting** section, right after 🐺 Omegaverse. Like Omegaverse, it stacks on whichever wing is lit (and on Omegaverse itself), so it works with any other setting. About 450 tokens.
+
+- **Who's demihuman:** the card and lorebook decide. Otherwise the model picks kinds that suit the story (fox, wolf, cat, rabbit, deer, dragon-blooded…; harpies, lamia, centaurs or merfolk only where the card or lore says so) and keeps them fixed.
+- **The body talks:** ears and tails give away what a composed face hides. They're used where they matter, not every line. They pair well with 🔍 Hidden Layers' `<tell>` and 🫀 Heart Check's nerve field.
+- **Senses, instincts and daily life:** hearing, scent and night sight by kind; prey and predator reflexes fighting manners; clothes cut for tails, hats with ear slits, foods that are poison to their kind.
+- **Society by wing:** a Regency governess hiding her ears under a cap; modern anti-discrimination law and internet discourse; fantasy clans and treaties; sci-fi gene-mod patents. Prejudice, fascination and solidarity are all story.
+- **Your character** is demihuman only if her persona says so, or you say so.
+- **Guard rails:** everyone in a romantic or sexual scene is an adult in body and mind; nobody is a pet in fact.
+
+In the CALLBOARD Suite (0.12.1+) it sits under Setting, and "Now showing" lists it next to the wing (for example `🎀 Regency + Omegaverse + Demihuman`).
 
 ## 🧠 Assistant Mode
 

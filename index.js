@@ -485,7 +485,7 @@ function renderMarquee() {
             <span class="cb-cue-k">${esc(GROUPS[key]?.label ?? key)}</span>
             <span class="cb-cue-v">${esc(id ? label(key, id) : fallback)}</span></button>`;
     };
-    const overlays = ['cb_wing_college', 'cb_wing_fantasy_magic', 'cb_wing_omega'].filter(id => has(id) && lit(id));
+    const overlays = ['cb_wing_college', 'cb_wing_fantasy_magic', 'cb_wing_omega', 'cb_wing_demi'].filter(id => has(id) && lit(id));
     const wing = litIn('wing');
     const wingText = [wing ? label('wing', wing) : '—', ...overlays.map(id => nameOf(id).replace(/^\S+\s*/, '+ '))].join(' ');
     return `<button class="cb-cue ${wing ? '' : 'is-dark'}" data-cb-jump="wings" style="--cb-accent:${hue('wings')}">

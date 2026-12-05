@@ -103,7 +103,7 @@ export const SECTIONS = [
     },
     {
         key: 'wings', title: 'Setting', icon: '🏛️',
-        hint: 'One wing. College stacks on Modern or Y2K; Magic stacks on Fantasy, Urban, Paranormal or Wuxia; Omegaverse stacks on anything.',
+        hint: 'One wing. College stacks on Modern or Y2K; Magic stacks on Fantasy, Urban, Paranormal or Wuxia; Omegaverse and Demihuman stack on anything.',
         items: [
             {
                 group: 'wing', label: 'Wing', none: 'None', required: true,
@@ -112,6 +112,7 @@ export const SECTIONS = [
             { toggle: 'cb_wing_college' },
             { toggle: 'cb_wing_fantasy_magic' },
             { toggle: 'cb_wing_omega' },
+            { toggle: 'cb_wing_demi' },
         ],
     },
     {
